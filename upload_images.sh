@@ -21,6 +21,7 @@ EXTRA_ARGS="${*}"
 
 for sub in view thumb; do
   rclone copy "${IMAGES_DIR}/${sub}" "${REMOTE}:${BUCKET}/${sub}" \
+    --exclude "._*" --exclude ".DS_Store" --exclude "*.tmp" \
     --transfers 32 --checkers 32 --s3-no-check-bucket \
     --header-upload "Cache-Control: public, max-age=2592000" \
     --header-upload "Content-Type: image/jpeg" \
