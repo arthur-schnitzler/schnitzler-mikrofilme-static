@@ -171,3 +171,6 @@ arche_play.ttl
 exports/*/*.jpeg
 exports/*/*.jpg
 binaries_rancher.txt
+# Web-Fassungen der Bilder (liegen auf Cloudflare R2)
+images_web/
+.image_sizes_cache.json
