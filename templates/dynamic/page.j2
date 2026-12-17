@@ -26,7 +26,9 @@
             <h1 class="text-center">{{ document_data.quote }}, Seite {{ page_data.page_nr }}</h1>
             <h2>
                 <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Zitiervorschlag"><i class="bi bi-quote"></i></button>
-                <a href="{{ page_data.transkribus_image_url }}" class="btn btn-secondary btn-sm" type="button" title="Bild herunterladen"><i class="bi bi-cloud-download-fill"></i></a>
+                {% if page_data.image_url %}
+                <a href="{{ page_data.image_url }}" class="btn btn-secondary btn-sm" type="button" title="Bild herunterladen"><i class="bi bi-cloud-download-fill"></i></a>
+                {% endif %}
             </h2>
         </div>
         <div class="col-2 text-end">
@@ -38,7 +40,11 @@
 
     <div class="row p-3">
         <div class="col-md-7">
+            {% if page_data.image_url %}
             <div id="osd_viewer"></div>
+            {% else %}
+            <p class="text-muted">Für diese Seite ist kein Bild verfügbar.</p>
+            {% endif %}
         </div>
         <div class="col-md-5">
             {% for x in page_data.lines %}
@@ -64,8 +70,9 @@
     </div>
   </div>
   
+{% if page_data.image_url %}
 <script type="text/javascript">
-    var source = "{{ page_data.transkribus_image_url }}";
+    var source = "{{ page_data.image_url }}";
     var viewer = OpenSeadragon({
         id: "osd_viewer",
         tileSources: {
@@ -73,8 +80,10 @@
             url: source
         },
         prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
+        showRotationControl: true,
     });
 </script>
+{% endif %}
 
 
 {% endblock content %}
