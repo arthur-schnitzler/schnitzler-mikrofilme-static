@@ -40,8 +40,12 @@
         {% for x in document_data.pages %}
         <div class="col">
             <h2 class="fs-5"><a href="{{x.page_id }}.html">S. {{ x.page_nr }}</a></h2>
-            <a href="{{x.page_id }}.html"><img src="{{ x.transkribus_image_url }}" class="img-thumbnail" loading="lazy"
+            {% if x.thumb_url %}
+            <a href="{{x.page_id }}.html"><img src="{{ x.thumb_url }}" class="img-thumbnail" loading="lazy"
                 alt="Vorschaubild für {{ document_data.title }}, Seite {{ x.page_nr }}"></a>
+            {% else %}
+            <p class="text-muted small">kein Bild verfügbar</p>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
